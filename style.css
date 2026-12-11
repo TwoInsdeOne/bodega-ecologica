@@ -9,6 +9,8 @@
     --ocre: #b57a14;
     --fundo: #f8f3ea;
     --tinta: #1d1d1b;
+    --colina: #1f4a2f;   /* verde da colina da frente (do SVG) */
+    --largura: 1100px;   /* largura máxima do conteúdo e das colinas */
 }
 
 /* ---------- Base ---------- */
@@ -22,7 +24,7 @@ body {
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5rem; }
 h2 { font-size: 1.75rem; }
 p { margin: 0 0 1rem; }
-.container { max-width: 1100px; margin: auto; padding: 0 1.5rem; }
+.container { max-width: var(--largura); margin: auto; padding: 0 1.5rem; }
 .secao { padding-top: 3rem; }
 
 /* Ícones: o desenho vem do HTML, a cor vem do "color" do elemento pai */
@@ -59,16 +61,23 @@ p { margin: 0 0 1rem; }
 .menu a[aria-current="page"] { border-bottom-color: var(--vinho); }
 
 /* ---------- Hero (faixa amarela com sol e colinas) ---------- */
-.hero { position: relative; background: var(--amarelo); padding: 2rem 0 11rem; overflow: hidden; }
+.hero {
+    position: relative; padding: 2rem 0 12rem; overflow: hidden;
+    /* faixa verde nas laterais, na mesma altura em que as colinas começam nas pontas */
+    background:
+        linear-gradient(var(--colina), var(--colina)) bottom / 100% 6.25rem no-repeat,
+        var(--amarelo);
+}
 .hero .container { position: relative; z-index: 1; }  /* texto fica na frente do sol */
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 700; }
 .hero .subtitulo { font-size: 1.35rem; max-width: 34rem; }
 .hero::before {                                        /* sol */
-    content: ""; position: absolute; left: 60%; bottom: 2.5rem;
+    content: ""; position: absolute; left: calc(50% + min(10%, var(--largura) / 10)); bottom: 2.5rem;
     width: 11rem; height: 11rem; border-radius: 50%; background: var(--sol);
 }
 .hero::after {                                         /* colinas */
-    content: ""; position: absolute; inset: auto 0 0 0; height: 6.5rem;
+    content: ""; position: absolute; inset: auto 0 0 0; height: 8rem;
+    max-width: var(--largura); margin-inline: auto;   /* limita a largura e centraliza */
     background: url("imgs/colinas.svg") bottom / 100% 100% no-repeat;
 }
 .horario {
