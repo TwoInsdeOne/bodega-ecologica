@@ -1,0 +1,273 @@
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem / 1.6 "Nunito Sans", system-ui, sans-serif;
+}
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+}
+img {
+    overflow-clip-margin: content-box;
+    overflow: clip;
+}
+.bar {
+    max-width: 960px;
+    margin: auto;
+    padding: .5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1rem;
+}
+.headerContainer {
+    max-width: 960px;
+    margin: auto;
+    padding: 0.5rem 1.0rem 0.5rem 1.0rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+}
+.logo {
+    font: 700 1.05rem Fraunces, Georgia, serif;
+    color: black;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+}
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 .75rem;
+    border-radius: 22px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 1rem 0;
+}
+/* estilos da main */
+main {
+    max-width: 960px;
+    margin: auto;
+    padding: 1.25rem 1rem 2rem;
+    min-height: 60vh;
+}
+p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+.hero {
+    background: #6d2526;
+    color: #fff;
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero .lg {
+    width: 120px;
+    height: 120px;
+    border-radius: 18px;
+    display: block;
+    margin-bottom: 1rem;
+    border: 2px solid var(--gold);
+}
+.hero h1 {
+    color: #fff;
+    font-size: 2.1rem;
+}
+.hero p {
+    font-size: 1.1rem;
+}
+.when {
+    background: var(--sand);
+    border-radius: 14px;
+    padding: .9rem 1rem;
+    margin: 1rem 0;
+    font-weight: 700;
+}
+
+.grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.grid.t3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+.grid.l3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+.ph {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    background: var(--g3);
+}
+svg:not(:root) {
+    overflow-clip-margin: content-box;
+    overflow: hidden;
+}
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: .4rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+ul {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}
+.tags li {
+    background: var(--g3);
+    color: var(--g2);
+    padding: .15rem .65rem;
+    border-radius: 14px;
+    font-size: .9rem;
+    font-weight: 600;
+}
+section {
+    display: block;
+    unicode-bidi: isolate;
+}
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+}
+.card .b {
+    padding: 1rem;
+}
+.loc {
+    color: var(--mute);
+    margin: 0 0 .4rem;
+    font-size: .95rem;
+}
+.btn.sec {
+    background: transparent;
+    color: var(--g1);
+}
+
+@media (min-width: 700px) {
+    .perfil {
+        grid-template-columns: 320px 1fr;
+        align-items: start;
+    }
+}
+.val {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+.val svg {
+    flex: none;
+    width: 48px;
+    height: 48px;
+}
+svg:not(:root) {
+    overflow-clip-margin: content-box;
+    overflow: hidden;
+}
+.perfil {
+    display: grid;
+    gap: 1.25rem;
+}
+
+/* estilos de rodapé */
+footer {
+    background: var(--fbg);
+    color: #fff;
+    padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+footer .in {
+    max-width: 960px;
+    margin: auto;
+}
+footer .btn {
+    background: var(--gold);
+    color: #3b1213;
+    border-color: var(--gold);
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: 24px;
+    border: 2px solid var(--g1);
+    background: var(--g1);
+    color: var(--on);
+    font: 700 1rem "Nunito Sans", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+h1, h2, h3 {
+    font-family: Fraunces, Georgia, serif;
+    line-height: 1.2;
+    margin: 0 0 .5rem;
+    color: var(--g2);
+}
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #fbf7ef;
+    --card: #fff;
+    --ink: #2b1a1a;
+    --mute: #6a5656;
+    --g1: #6d2526;
+    --g2: #5a1d1f;
+    --g3: #f7e8c6;
+    --line: #e6d6b6;
+    --sand: #f7ecd2;
+    --on: #fff;
+    --fbg: #6d2526;
+    --gold: #f9aa1a;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
