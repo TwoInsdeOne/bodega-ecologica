@@ -1,273 +1,133 @@
+/* ---------- Variáveis (cores) ---------- */
+:root {
+    --amarelo: #f8d98a;
+    --sol: #f0a91d;
+    --verde: #1f4d30;
+    --verde-claro: #a8e6c0;
+    --vinho: #6d2526;
+    --marrom: #8a4b2a;
+    --ocre: #b57a14;
+    --fundo: #f8f3ea;
+    --tinta: #1d1d1b;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
 body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 400 1rem / 1.6 "Nunito Sans", system-ui, sans-serif;
+    background: var(--fundo);
+    color: var(--tinta);
+    font: 400 1rem/1.6 Outfit, system-ui, sans-serif;
 }
-header {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 5;
-}
-img {
-    overflow-clip-margin: content-box;
-    overflow: clip;
-}
-.bar {
-    max-width: 960px;
-    margin: auto;
-    padding: .5rem 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .25rem 1rem;
-}
-.headerContainer {
-    max-width: 960px;
-    margin: auto;
-    padding: 0.5rem 1.0rem 0.5rem 1.0rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1rem;
-}
-.logo {
-    font: 700 1.05rem Fraunces, Georgia, serif;
-    color: black;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    min-height: 44px;
-}
-div {
-    display: block;
-    unicode-bidi: isolate;
-}
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem;
-}
-nav a {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 .75rem;
-    border-radius: 22px;
-    text-decoration: none;
-    color: var(--ink);
-    font-weight: 600;
-}
-.row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    margin: 1rem 0;
-}
-/* estilos da main */
-main {
-    max-width: 960px;
-    margin: auto;
-    padding: 1.25rem 1rem 2rem;
-    min-height: 60vh;
-}
-p {
-    display: block;
-    margin-block-start: 1em;
-    margin-block-end: 1em;
-    margin-inline-start: 0px;
-    margin-inline-end: 0px;
-    unicode-bidi: isolate;
-}
-.hero {
-    background: #6d2526;
-    color: #fff;
-    border-radius: 20px;
-    padding: 1.75rem 1.25rem;
-    margin-bottom: 1.25rem;
-    position: relative;
-    overflow: hidden;
-}
-.hero .lg {
-    width: 120px;
-    height: 120px;
-    border-radius: 18px;
-    display: block;
-    margin-bottom: 1rem;
-    border: 2px solid var(--gold);
-}
-.hero h1 {
-    color: #fff;
-    font-size: 2.1rem;
-}
-.hero p {
-    font-size: 1.1rem;
-}
-.when {
-    background: var(--sand);
-    border-radius: 14px;
-    padding: .9rem 1rem;
-    margin: 1rem 0;
-    font-weight: 700;
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5rem; }
+h2 { font-size: 1.75rem; }
+p { margin: 0 0 1rem; }
+.container { max-width: 1100px; margin: auto; padding: 0 1.5rem; }
+.secao { padding-top: 3rem; }
+
+/* Ícones: o desenho vem do HTML, a cor vem do "color" do elemento pai */
+.icone {
+    width: 1.25em; height: 1.25em; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
 }
 
-.grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr;
+/* Cores de cada expositor: basta trocar a classe no HTML */
+.marrom { --cor: var(--marrom); }
+.ocre   { --cor: var(--ocre); }
+
+/* ---------- Botões ---------- */
+.botao {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .7rem 1.2rem; border-radius: 10px;
+    border: 2px solid var(--verde); background: var(--verde); color: #fff;
+    font: 600 1rem Outfit, sans-serif; text-decoration: none; cursor: pointer;
 }
-@media (min-width: 600px) {
-    .grid {
-        grid-template-columns: 1fr 1fr;
-    }
+.botao.contorno { background: transparent; color: var(--verde); }
+.botao.vinho { background: var(--vinho); border-color: var(--vinho); padding: .45rem .9rem; font-size: .85rem; border-radius: 8px; }
+.linha-botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho { background: var(--amarelo); position: sticky; top: 0; z-index: 10; }
+.cabecalho .container {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: .5rem 1.5rem; padding-block: .6rem;
 }
-.grid.t3 {
-    grid-template-columns: repeat(3, 1fr);
+.cabecalho img { display: block; border-radius: 8px; }
+.menu { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.menu a { text-decoration: none; font-weight: 500; padding: .3rem 0; border-bottom: 2px solid transparent; }
+.menu a[aria-current="page"] { border-bottom-color: var(--vinho); }
+
+/* ---------- Hero (faixa amarela com sol e colinas) ---------- */
+.hero { position: relative; background: var(--amarelo); padding: 2rem 0 11rem; overflow: hidden; }
+.hero .container { position: relative; z-index: 1; }  /* texto fica na frente do sol */
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 700; }
+.hero .subtitulo { font-size: 1.35rem; max-width: 34rem; }
+.hero::before {                                        /* sol */
+    content: ""; position: absolute; left: 60%; bottom: 2.5rem;
+    width: 11rem; height: 11rem; border-radius: 50%; background: var(--sol);
 }
-.grid.l3 {
-    grid-template-columns: repeat(3, 1fr);
+.hero::after {                                         /* colinas */
+    content: ""; position: absolute; inset: auto 0 0 0; height: 6.5rem;
+    background: url("imgs/colinas.svg") bottom / 100% 100% no-repeat;
 }
-.ph {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    display: block;
-    background: var(--g3);
-}
-svg:not(:root) {
-    overflow-clip-margin: content-box;
-    overflow: hidden;
-}
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .35rem;
-    margin: .4rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-ul {
-    margin-block-start: 1em;
-    margin-block-end: 1em;
-    padding-inline-start: 40px;
-    unicode-bidi: isolate;
-}
-.tags li {
-    background: var(--g3);
-    color: var(--g2);
-    padding: .15rem .65rem;
-    border-radius: 14px;
-    font-size: .9rem;
-    font-weight: 600;
-}
-section {
-    display: block;
-    unicode-bidi: isolate;
-}
-.card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--ink);
-    display: block;
-}
-.card .b {
-    padding: 1rem;
-}
-.loc {
-    color: var(--mute);
-    margin: 0 0 .4rem;
-    font-size: .95rem;
-}
-.btn.sec {
-    background: transparent;
-    color: var(--g1);
+.horario {
+    display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1rem;
+    background: #fff; border-radius: 999px; padding: .1rem .8rem; font-size: .85rem;
 }
 
-@media (min-width: 700px) {
-    .perfil {
-        grid-template-columns: 320px 1fr;
-        align-items: start;
-    }
-}
-.val {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-}
-.val svg {
-    flex: none;
-    width: 48px;
-    height: 48px;
-}
-svg:not(:root) {
-    overflow-clip-margin: content-box;
-    overflow: hidden;
-}
-.perfil {
-    display: grid;
-    gap: 1.25rem;
+/* ---------- Layouts reutilizáveis ---------- */
+.duas-colunas { display: grid; gap: 1.5rem 3rem; grid-template-columns: 1fr 1.6fr; align-items: start; }
+.grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.grade.largos { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.cartao { background: #fff; border: 1.5px solid var(--verde); border-radius: 16px; padding: 1.1rem; }
+.cartao h3 { font-size: 1.05rem; }
+.cartao p { margin: 0; }
+.cartao .fonte { margin-top: .75rem; font-size: .85rem; color: #6a5a4a; }
+.icone-fundo {
+    display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .75rem;
+    background: var(--verde-claro); color: var(--verde); border-radius: 8px;
 }
 
-/* estilos de rodapé */
-footer {
-    background: var(--fbg);
-    color: #fff;
-    padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+/* Caixas de informação (página "Sobre") */
+.info {
+    display: flex; align-items: center; gap: .75rem; padding: 1rem 1.25rem;
+    border: 1.5px solid var(--verde); border-radius: 16px; color: var(--verde); font-size: 1.15rem;
 }
-footer .in {
-    max-width: 960px;
-    margin: auto;
-}
-footer .btn {
-    background: var(--gold);
-    color: #3b1213;
-    border-color: var(--gold);
-}
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    min-height: 48px;
-    padding: 0 1.25rem;
-    border-radius: 24px;
-    border: 2px solid var(--g1);
-    background: var(--g1);
-    color: var(--on);
-    font: 700 1rem "Nunito Sans", sans-serif;
-    text-decoration: none;
-    cursor: pointer;
-}
+.info .icone { width: 1.8rem; height: 1.8rem; }
 
-h1, h2, h3 {
-    font-family: Fraunces, Georgia, serif;
-    line-height: 1.2;
-    margin: 0 0 .5rem;
-    color: var(--g2);
+/* ---------- Cartão de expositor ---------- */
+.cartao-expositor {
+    --cor: var(--verde);
+    display: block; text-decoration: none; color: inherit;
+    border: 1.5px solid var(--cor); border-radius: 16px; overflow: hidden;
 }
-* {
-    box-sizing: border-box;
-}
+.marrom.cartao-expositor { --cor: var(--marrom); }
+.ocre.cartao-expositor   { --cor: var(--ocre); }
+.cartao-expositor .topo { display: grid; place-items: center; height: 130px; background: var(--cor); color: #fff; }
+.cartao-expositor .topo .icone, .perfil-foto .icone { width: 3.5rem; height: 3.5rem; stroke-width: 1.5; }
+.cartao-expositor .corpo { padding: 1rem; }
+.local { display: flex; align-items: center; gap: .3rem; margin: 0 0 .5rem; font-size: .9rem; }
+.etiquetas { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0 0 .75rem; }
+.etiquetas li { background: var(--cor, var(--verde)); color: #fff; border-radius: 999px; padding: .1rem .75rem; font-size: .8rem; }
+.conhecer { color: var(--cor); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
 
-:root {
-    --bg: #fbf7ef;
-    --card: #fff;
-    --ink: #2b1a1a;
-    --mute: #6a5656;
-    --g1: #6d2526;
-    --g2: #5a1d1f;
-    --g3: #f7e8c6;
-    --line: #e6d6b6;
-    --sand: #f7ecd2;
-    --on: #fff;
-    --fbg: #6d2526;
-    --gold: #f9aa1a;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+/* ---------- Perfil de um expositor ---------- */
+.voltar { display: inline-block; margin-bottom: 1.25rem; color: var(--verde); font-weight: 600; }
+.perfil { --cor: var(--verde); display: grid; gap: 2rem; grid-template-columns: 320px 1fr; align-items: start; }
+.marrom.perfil { --cor: var(--marrom); }
+.ocre.perfil   { --cor: var(--ocre); }
+.perfil-foto { display: grid; place-items: center; min-height: 240px; background: var(--cor); color: #fff; border-radius: 16px; }
+.perfil h2 { margin-top: 1.5rem; font-size: 1.3rem; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: var(--verde); color: #fff; padding: 2rem 0 1.25rem; margin-top: 4rem; }
+.rodape img { display: block; border-radius: 12px; margin-bottom: .75rem; }
+.rodape .data { margin: 1.5rem 0 0; padding-top: .75rem; border-top: 1px solid rgba(255, 255, 255, .4); font-size: .9rem; }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 700px) {
+    .duas-colunas, .perfil { grid-template-columns: 1fr; }
+    .hero::before { left: 45%; }
 }

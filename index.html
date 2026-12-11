@@ -1,45 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Bodega Ecológica de Quixadá</title>
-        <!-- Link para o arquivo style.css -->
+        <!-- Fonte Outfit, do Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="style.css">
-        <script src="index.js" defer></script> <!--defer significa que o script vai ser executado só depois de carregar o HTML inteiro-->
+        <!-- defer: o script só roda depois que o HTML inteiro foi lido -->
+        <script src="index.js" defer></script>
     </head>
     <body>
-        <header class="header">
-            <div class="bar">
-                <a class="logo" href="#/" aria-label="Bodega Ecológica de Quixadá, ir para o início">
-                    <img src="bodega-logo.jpg" 
-                    alt="Logo da Bodega Ecológica: casa entre montanhas e cactos, com o selo de 10 anos" 
-                    width="40" height="40">
-                    Bodega Ecológica
+        <header class="cabecalho">
+            <div class="container">
+                <a href="#/" aria-label="Bodega Ecológica de Quixadá, ir para o início">
+                    <img src="bodega-logo.jpg" alt="Logo da Bodega Ecológica" width="40" height="40">
                 </a>
                 <nav class="menu" aria-label="Menu principal">
-                    
-                    <a class="headerButton" href="#/">Início</a>
-                    <a class="headerButton" href="#/expositores">Expositores</a>
-                    <a class="headerButton" href="#/sobre">Sobre a Bodega</a>
-                    <a class="headerButton" href="#/alimentacao">Alimentação saudável</a>
+                    <a href="#/">Início</a>
+                    <a href="#/expositores">Expositores</a>
+                    <a href="#/sobre">Sobre a bodega</a>
+                    <a href="#/alimentacao">Alimentação saudável</a>
                 </nav>
+                <a class="botao vinho" target="_blank" rel="noopener" href="https://www.instagram.com/bodegaecologicadequixada">
+                    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                    Falar com a bodega
+                </a>
             </div>
-            
         </header>
-        <main id="app"></main>
-        <footer >
-            <div class="in">
-                <h2 style="color:#fff;font-size:1.2rem">Fale com a Bodega</h2>
-                <div class="row">
-                    <a class="btn" id="fwa" target="_blank" rel="noopener" href="https://www.instagram.com/bodegaecologicadequixada">Falar com a Bodega</a>
-                </div>
-                <p style="margin:0;font-size:.95rem">Última atualização: 
-                    <span id="fupd">Outubro de 2026</span>
-                </p>
-            </div>
-            
-        </footer>
 
+        <!-- O index.js escreve aqui o conteúdo da página escolhida -->
+        <main id="app"></main>
+
+        <footer class="rodape">
+            <div class="container">
+                <img src="bodega-logo.jpg" alt="Logo da Bodega Ecológica" width="72" height="72">
+                <p>Catálogo digital dos expositores<br>da Bodega Ecológica de Quixadá</p>
+                <p class="data">Última atualização: Outubro de 2026</p>
+            </div>
+        </footer>
     </body>
 </html>
